@@ -43,6 +43,7 @@
             this.toolStripSeparator = new System.Windows.Forms.ToolStripSeparator();
             this.imageToClipboardMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.fileToClipboardMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.pathToClipboardMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.exitMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.editMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -157,6 +158,7 @@
             this.toolStripSeparator,
             this.imageToClipboardMenuItem,
             this.fileToClipboardMenuItem,
+            this.pathToClipboardMenuItem,
             this.toolStripSeparator2,
             this.exitMenuItem});
             this.fileMenuItem.Name = "fileMenuItem";
@@ -195,6 +197,13 @@
             this.fileToClipboardMenuItem.Size = new System.Drawing.Size(352, 44);
             this.fileToClipboardMenuItem.Text = "File to Clipboard";
             this.fileToClipboardMenuItem.Click += new System.EventHandler(this.FileToClipboardToolStripMenuItem_Click);
+            // 
+            // pathToClipboardMenuItem
+            // 
+            this.pathToClipboardMenuItem.Name = "pathToClipboardMenuItem";
+            this.pathToClipboardMenuItem.Size = new System.Drawing.Size(352, 44);
+            this.pathToClipboardMenuItem.Text = "Path to Clipboard";
+            this.pathToClipboardMenuItem.Click += new System.EventHandler(this.PathToClipboardToolStripMenuItem_Click);
             // 
             // toolStripSeparator2
             // 
@@ -360,6 +369,7 @@
         private System.Windows.Forms.ToolStripMenuItem extrasToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem KeybindingsMenuEntry;
         private System.Windows.Forms.ToolStripMenuItem fileToClipboardMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem pathToClipboardMenuItem;
         private System.Windows.Forms.ToolStripMenuItem showFolderMenuItem;
         private System.Windows.Forms.ToolStripMenuItem changeFolderMenuItem;
         private System.Windows.Forms.ToolStripMenuItem imageToClipboardMenuItem;

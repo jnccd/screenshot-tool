@@ -17,7 +17,24 @@ namespace ScreenshotTool
     public partial class TextRecognitionView : Form
     {
         //readonly GoogleTranslator translator = new GoogleTranslator();
-        const string tessdataPath = @"./tessdata";
+        /// <summary>
+        /// The trained languages ship next to the exe. Resolving them against the exe folder
+        /// instead of the working directory keeps text recognition working no matter where the
+        /// tool was started from - a shortcut with a different "start in" made the language
+        /// list empty and every recognition fail with "given parameters".
+        /// </summary>
+        static string TessdataPath()
+        {
+            string besideExe = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "tessdata");
+            if (Directory.Exists(besideExe))
+                return besideExe;
+
+            string working = Path.GetFullPath(Path.Combine(Environment.CurrentDirectory, "tessdata"));
+            if (Directory.Exists(working))
+                return working;
+
+            return besideExe;
+        }
 
         public TextRecognitionView()
         {
@@ -30,7 +47,16 @@ namespace ScreenshotTool
         {
             try
             {
-                using var engine = new TesseractEngine(tessdataPath, cLang.Text, EngineMode.Default);
+                string dataPath = TessdataPath();
+                if (!Directory.Exists(dataPath))
+                {
+                    tOutText.Text = $"tessdata folder not found next to the exe{Environment.NewLine}" +
+                                    $"({dataPath}){Environment.NewLine}" +
+                                    "Text recognition needs the traineddata files that ship with the tool.";
+                    lConf.Text = "Confidence: x";
+                    return;
+                }
+                using var engine = new TesseractEngine(dataPath, cLang.Text, EngineMode.Default);
                 using var img = Pix.LoadFromFile(Program.mainForm.CurrentScreenshot.Path);
                 using var page = engine.Process(img);
                 using var iter = page.GetIterator();
@@ -54,15 +80,17 @@ namespace ScreenshotTool
         // Events
         private void TextRecognitionView_Load(object sender, EventArgs e)
         {
-            UpdateReadings();
-
+            // The language list has to exist before the first recognition runs, otherwise the
+            // engine is created with an empty language name and fails immediately.
             // Fill combobox options
             string tessFilePattern = "*.traineddata";
             cLang.Items.AddRange(
-                new DirectoryInfo(tessdataPath).
+                new DirectoryInfo(TessdataPath()).
                 GetFiles(tessFilePattern).
                     Select(x => x.ToString().Remove(x.ToString().Length - tessFilePattern.Length + 1)).
                     ToArray());
+
+            UpdateReadings();
         }
 
         private void bTranslate_Click(object sender, EventArgs e)

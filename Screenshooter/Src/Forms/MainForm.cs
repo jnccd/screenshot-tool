@@ -1058,6 +1058,7 @@ namespace ScreenshotTool
             bDelete.Enabled = images.Count > 1;
             bPrevious.Enabled = imagesIndex != 0;
             bNext.Enabled = imagesIndex != images.Count - 1;
+            pathToClipboardMenuItem.Enabled = !current.Path.IsNullOrWhiteSpace();
 
             RequestImageLoads();
         }
@@ -1686,6 +1687,14 @@ namespace ScreenshotTool
                 images[imagesIndex].Path
             };
             Clipboard.SetFileDropList(path);
+        }
+        private void PathToClipboardToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string path = CurrentScreenshot.Path;
+            if (path.IsNullOrWhiteSpace())
+                return;     // unsaved screenshot, there is no file on disk yet
+
+            Clipboard.SetText(path);
         }
         private void ImageToClipboardToolStripMenuItem_Click(object sender, EventArgs e) => CopyCurrentImageToClipboard();
         private void BeendenToolStripMenuItem_Click(object sender, EventArgs e) => Application.Exit();
